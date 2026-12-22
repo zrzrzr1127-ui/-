@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>金融学自测题库 · 176题刷题工具</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --ok: #16a34a;
+    --ok-bg: #f0fdf4;
+    --ok-border: #86efac;
+    --bad: #dc2626;
+    --bad-bg: #fef2f2;
+    --bad-border: #fca5a5;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --warn-border: #fcd34d;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #19243d;
+    --border: #26334f;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-soft: rgba(96, 165, 250, 0.14);
+    --ok: #4ade80;
+    --ok-bg: rgba(74, 222, 128, 0.12);
+    --ok-border: rgba(74, 222, 128, 0.4);
+    --bad: #f87171;
+    --bad-bg: rgba(248, 113, 113, 0.12);
+    --bad-border: rgba(248, 113, 113, 0.4);
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, 0.12);
+    --warn-border: rgba(251, 191, 36, 0.4);
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px 14px 48px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+  }
+  button:hover { border-color: var(--primary); }
+  button:active { transform: scale(0.98); }
+  .icon-btn { padding: 7px 10px; font-size: 14px; }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: var(--surface);
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .tab {
+    border: none;
+    background: transparent;
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .stat-val {
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .progress-wrap {
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .q-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .badge-warn {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border: 1px solid var(--warn-border);
+  }
+  .q-text {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 6px 0 22px;
+    min-height: 62px;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .choice-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 14px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .choice-btn .key {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    background: var(--surface);
+  }
+  .choice-btn.is-correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .choice-btn.is-wrong {
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+  .choice-btn:disabled { cursor: default; opacity: 0.92; }
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+  .feedback.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+  .fb-title {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .fb-exp {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .nav-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+    padding: 9px 18px;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  .toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .kbd-hint {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  /* List / Search Mode */
+  .search-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .pill {
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .list-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-bottom: 9px;
+  }
+  .list-item-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .list-q {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .ans-tag {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 99px;
+  }
+  .ans-tag.t { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+  .ans-tag.f { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-border); }
+  .list-exp {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  /* Drawer / Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .modal-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  .modal-body {
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 7px;
+  }
+  .sheet-cell {
+    height: 38px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .sheet-cell.current {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+  .sheet-cell.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+  .sheet-cell.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+  .sheet-cell.star::after {
+    content: "★";
+    position: absolute;
+    top: -4px;
+    right: -2px;
+    font-size: 10px;
+    color: var(--warn);
+  }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 99px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 60;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 560px) {
+    .q-text { font-size: 17px; min-height: 54px; }
+    .choice-btn { padding: 15px 10px; font-size: 16px; }
+    .tabs { grid-template-columns: repeat(4, 1fr); }
+    .tab { font-size: 12px; padding: 7px 4px; }
+    .stat-val { font-size: 16px; }
+    .kbd-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="brand-badge">金</div>
+      <div>
+        <h1>金融学自测题库</h1>
+        <div class="subtitle">判断题 · 共 176 题（100% 学习通官方原答案）</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-sheet" title="查看答题卡">答题卡</button>
+      <button id="btn-sync" title="导出/导入进度与收藏">同步</button>
+      <button id="btn-export" title="导出带答案CSV">导出</button>
+      <button id="btn-theme" class="icon-btn" title="切换深色/浅色">🌙</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-mode="seq">顺序刷题</button>
+    <button class="tab" data-mode="rand">随机乱序</button>
+    <button class="tab" data-mode="wrong">错题本 <span id="tab-wrong-cnt"></span></button>
+    <button class="tab" data-mode="browse">背题/搜题</button>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-val" id="stat-done">0/176</div>
+      <div class="stat-lbl">已刷进度</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val" id="stat-acc">--</div>
+      <div class="stat-lbl">正确率</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val" id="stat-wrong" style="color:var(--bad)">0</div>
+      <div class="stat-lbl">错题数</div>
+    </div>
+    <div class="stat" id="stat-star-card" style="cursor:pointer" title="点击只刷收藏题">
+      <div class="stat-val" id="stat-star" style="color:var(--warn)">0</div>
+      <div class="stat-lbl">收藏数 · 点此专刷</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <!-- Quiz View -->
+  <main id="quiz-view" class="card">
+    <div class="q-meta">
+      <div class="q-badges">
+        <span class="badge" id="q-index-badge">第 1 / 176 题</span>
+        <span class="badge" id="q-orig-badge" style="background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border)">原题 #1</span>
+        <span class="badge badge-warn" id="q-flag-badge" style="display:none">⚠️ 建议核对PPT</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button id="btn-star" class="btn-ghost" title="收藏/取消收藏 (S)">☆ 收藏</button>
+        <button id="btn-remove-wrong" class="btn-ghost" style="display:none;color:var(--ok)">移出错题</button>
+      </div>
+    </div>
+
+    <div class="q-text" id="q-text"></div>
+
+    <div class="choices">
+      <button class="choice-btn" id="btn-true" data-val="true">
+        <span>✓ 对</span>
+        <span class="key">A / 1</span>
+      </button>
+      <button class="choice-btn" id="btn-false" data-val="false">
+        <span>✗ 错</span>
+        <span class="key">B / 2</span>
+      </button>
+    </div>
+
+    <div class="feedback" id="feedback">
+      <div class="fb-title">
+        <span id="fb-status"></span>
+        <span id="fb-answer" style="font-size:13px"></span>
+      </div>
+      <div class="fb-exp" id="fb-exp"></div>
+    </div>
+
+    <div class="nav-row">
+      <div class="nav-group">
+        <button id="btn-prev">← 上一题</button>
+        <button id="btn-reveal" class="btn-ghost">看答案 (D)</button>
+      </div>
+      <div class="nav-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="chk-auto-next" checked />
+          答对自动下一题
+        </label>
+        <button id="btn-next" class="btn-primary">下一题 →</button>
+      </div>
+    </div>
+
+    <div class="kbd-hint">快捷键：A/1 选对 · B/2 选错 · Enter/Space 下一题 · D 看答案 · S 收藏</div>
+  </main>
+
+  <div id="quiz-empty" class="card empty-state" style="display:none">
+    <div style="font-size:32px;margin-bottom:8px">🎉</div>
+    <div id="empty-title" style="font-size:16px;font-weight:700;margin-bottom:6px">错题本目前是空的！</div>
+    <div style="font-size:13px;margin-bottom:16px">去顺序刷题或随机乱序模式练一轮吧。</div>
+    <button class="btn-primary" id="btn-go-seq">回到顺序刷题</button>
+  </div>
+
+  <!-- Browse / Search View -->
+  <section id="browse-view" style="display:none">
+    <div class="search-bar">
+      <input type="text" id="search-input" class="search-input" placeholder="输入关键词搜题，如：再贴现、基础货币、美式期权..." />
+      <button id="btn-reset-all" class="btn-ghost" style="border-color:var(--bad-border);color:var(--bad)">清空进度</button>
+    </div>
+    <div class="filter-pills">
+      <button class="pill active" data-filter="all">全部 (176)</button>
+      <button class="pill" data-filter="true">答案为对</button>
+      <button class="pill" data-filter="false">答案为错</button>
+      <button class="pill" data-filter="wrong">我的错题</button>
+      <button class="pill" data-filter="star">我的收藏</button>
+      
+    </div>
+    <div id="browse-count" style="font-size:12px;color:var(--text-muted);margin-bottom:8px"></div>
+    <div id="browse-list"></div>
+  </section>
+</div>
+
+<!-- Answer Sheet Modal -->
+<div class="modal-backdrop" id="sheet-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <span>答题卡（点击题号跳转）</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="btn-reshuffle" style="font-size:12px;display:none">重新洗牌</button>
+        <button id="btn-close-sheet" class="icon-btn">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;display:flex;gap:12px;flex-wrap:wrap">
+        <span><b style="color:var(--ok)">绿框</b> 已答对</span>
+        <span><b style="color:var(--bad)">红框</b> 已答错</span>
+        <span><b style="color:var(--warn)">★</b> 已收藏</span>
+      </div>
+      <div class="sheet-grid" id="sheet-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Reset Confirm Modal -->
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-head">
+      <span>确认清空进度？</span>
+      <button id="btn-close-reset" class="icon-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 16px;font-size:14px;color:var(--text-muted)">这会清空你所有的作答记录、错题本和收藏夹，操作不可撤销。</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button id="btn-cancel-reset">取消</button>
+        <button id="btn-confirm-reset" style="background:var(--bad);color:#fff;border-color:var(--bad)">确认清空</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sync Modal -->
+<div class="modal-backdrop" id="sync-modal">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-head">
+      <span>跨设备同步进度与收藏</span>
+      <button id="btn-close-sync" class="icon-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;line-height:1.55">
+        离线网页数据存在各自浏览器里。打开本弹窗时会自动检测剪贴板里的进度码；也可以用<b>进度文件</b>或<b>同步链接</b>快速互通。
+      </div>
+      <div style="background:var(--primary-soft);border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:12px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between">
+          <span>☁️ GitHub Gist 自动云同步</span>
+          <span id="cloud-status" style="font-size:11px;font-weight:600;color:var(--text-muted)">未配置</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;line-height:1.45">
+          填一次后，每次打开自动拉取、每次答题/收藏自动上传到你的私人 Gist（仅存在本机浏览器）。
+        </div>
+        <input type="text" id="gist-id" class="search-input" style="width:100%;font-size:12px;padding:7px 9px;margin-bottom:6px" placeholder="Gist ID（网址最后那一串字母数字）" />
+        <input type="password" id="gist-token" class="search-input" style="width:100%;font-size:12px;padding:7px 9px;margin-bottom:8px" placeholder="GitHub Token（只勾 gist 权限即可）" />
+        <div style="display:flex;gap:6px">
+          <button id="btn-cloud-save" class="btn-primary" style="flex:1;font-size:12px;padding:6px 10px">保存并立即同步</button>
+          <button id="btn-cloud-pull" style="font-size:12px;padding:6px 10px">立即拉取</button>
+          <button id="btn-cloud-clear" class="btn-ghost" style="font-size:12px;padding:6px 8px">解绑</button>
+        </div>
+      </div>
+      <div id="sync-summary" style="font-size:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:8px 11px;margin-bottom:8px"></div>
+      <div id="sync-detect" style="display:none;font-size:12px;background:var(--primary-soft);color:var(--primary);border:1px solid var(--border);border-radius:10px;padding:8px 11px;margin-bottom:8px"></div>
+      <textarea id="sync-code" rows="3" style="width:100%;font-family:ui-monospace,monospace;font-size:12px;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);resize:vertical" placeholder="这里会自动显示本机进度码，或粘贴另一台设备的进度码..."></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button id="btn-copy-sync" class="btn-primary" style="flex:1">复制进度码</button>
+        <button id="btn-merge-sync" style="flex:1">合并导入</button>
+        <button id="btn-replace-sync" class="btn-ghost" style="border-color:var(--border)">覆盖</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:10px;border-top:1px solid var(--border)">
+        <button id="btn-download-sync" style="flex:1;font-size:12px">下载备份 (.json)</button>
+        <label style="flex:1;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:500;cursor:pointer;background:var(--surface)">
+          导入备份文件
+          <input type="file" id="input-sync-file" accept=".json,application/json,text/plain" style="display:none" />
+        </label>
+        <button id="btn-copy-link" style="flex:1;font-size:12px" title="托管到网页链接时可点开自动合并">复制同步链接</button>
+      </div>
+      <div id="sync-meta" style="margin-top:10px;font-size:11px;color:var(--text-muted);text-align:center"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [{"id": 1, "q": "按照所交易金融资产的期限划分，金融市场可分为货币市场和资本市场。", "a": true, "exp": "一年以内为货币市场，一年以上为资本市场。", "flag": false}, {"id": 2, "q": "政策性银行的资金来源主要是吸收存款。", "a": false, "exp": "政策性银行主要靠发行金融债券、政府拨款或借款筹资，一般不面向公众吸收存款。", "flag": false}, {"id": 3, "q": "货币在执行价值尺度时，只需观念上或想象中的货币就可以了。", "a": true, "exp": "货币执行价值尺度职能（标价）时，只需观念上的货币即可。", "flag": false}, {"id": 4, "q": "远期合约是场外交易的非标准化合约，由交易双方自行约定条款。", "a": true, "exp": "远期合约属于场外交易（OTC）的非标准化合约，条款由双方协商确定。", "flag": false}, {"id": 5, "q": "中央银行在公开市场上买入国债时，基础货币增加;卖出国债时，基础货币减少。", "a": true, "exp": "央行买入国债等于向市场投放基础货币；卖出国债等于回笼基础货币。", "flag": false}, {"id": 6, "q": "在现代货币供给理论中，货币供给总量通常是一个流量的概念。", "a": false, "exp": "货币供给总量是指某一时点上的存量概念，而不是流量概念。", "flag": false}, {"id": 7, "q": "各国中央银行的独立程度虽然存在较大的差异，但没有一家中央银行能够完全独立于政府。", "a": true, "exp": "各国央行独立性有强有弱，但都不可能绝对独立于政府。", "flag": false}, {"id": 8, "q": "中央银行制度的形成说明商业银行不再是金融体系的重要组成部分。", "a": false, "exp": "商业银行依然是金融体系的主体和重要组成部分。", "flag": false}, {"id": 9, "q": "法定存款准备金政策作用温和，适合日常操作。", "a": false, "exp": "法定存款准备金政策作用猛烈、震动大，不适合日常微调；公开市场操作才适合日常操作。", "flag": false}, {"id": 10, "q": "中国人民银行的组织形式始终为单一中央银行制度。", "a": true, "exp": "【学习通官方答案：对】本题按原题库记为“对”，提示我国实行的是单一中央银行制度（总分行制）。", "flag": false}, {"id": 11, "q": "基础货币又称高能货币，主要包括流通中的现金和商业银行在中央银行的准备金存款两部分。", "a": true, "exp": "基础货币（高能货币）B = 流通中现金 C + 商业银行在央行的准备金存款 R。", "flag": false}, {"id": 12, "q": "弱式有效市场已经反映了所有公开信息。", "a": false, "exp": "弱式有效市场只反映历史价格与交易信息；反映所有公开信息的是半强式有效市场。", "flag": false}, {"id": 13, "q": "比特币和数字人民币都是我国法定货币。", "a": false, "exp": "数字人民币是我国法定货币，比特币不是法定货币。", "flag": false}, {"id": 14, "q": "中央银行资产业务和负债业务都与基础货币变动密切相关。", "a": true, "exp": "基础货币位于央行负债端，而央行资产业务（如购债、再贷款）的增减会同步引起基础货币变动。", "flag": false}, {"id": 15, "q": "金融期权交易双方的权利与义务是对称的。", "a": false, "exp": "期权交易双方权利与义务不对称：买方只有权利无义务，卖方只有义务无权利。", "flag": false}, {"id": 16, "q": "在直接融资中，金融市场成为资金盈余方和资金短缺方的联系纽带。", "a": true, "exp": "直接融资中，资金盈余方和短缺方通过金融市场工具直接建立债权债务或股权关系。", "flag": false}, {"id": 17, "q": "股票的市场价格总是等于其的价值。", "a": false, "exp": "股票市价受供求、预期等影响围绕内在价值波动，不会总是等于其价值。", "flag": false}, {"id": 18, "q": "当其它条件不变时，货币流通速度越大，则货币需求越少。", "a": true, "exp": "由 MV=PY 可知 M=PY/V，其他条件不变时，货币流通速度 V 越大，货币需求越少。", "flag": false}, {"id": 19, "q": "世界各国普遍以金融资产安全性强弱作为划分货币层次的主要依据。", "a": false, "exp": "世界各国普遍以金融资产的「流动性」强弱作为划分货币层次的主要依据。", "flag": false}, {"id": 20, "q": "商业银行办理贴现业务的对象是未到期的票据，中央银行办理再贴现业务的对象是已到期的票据。", "a": false, "exp": "商业银行贴现和央行再贴现的对象都是「未到期」的票据。", "flag": false}, {"id": 21, "q": "库存现金和流通中的现金合并称为货币发行。", "a": true, "exp": "货币发行量 = 流通中现金（M0）+ 商业银行库存现金。", "flag": false}, {"id": 22, "q": "货币供给外生论者认为，货币供给的变动将受制于各种经济因素的变动及微观经济主体的决策行为。", "a": false, "exp": "这是「内生论」的观点；货币供给外生论认为货币供给主要由央行控制。", "flag": false}, {"id": 23, "q": "按照所交易金融资产的交割时间划分，金融市场可分为现货市场和期货市场。", "a": true, "exp": "按交割时间划分，金融市场可分为现货市场和期货市场。", "flag": false}, {"id": 24, "q": "中央银行主要凭借行政权力行使其管理职能。", "a": false, "exp": "央行主要依靠经济手段和法律手段间接调控，而非主要凭借行政权力。", "flag": false}, {"id": 25, "q": "人民币汇率市场化改革强调既发挥市场作用，也注重宏观审慎管理。", "a": true, "exp": "我国汇率改革坚持市场化方向，同时注重宏观审慎管理、防范系统性风险。", "flag": false}, {"id": 26, "q": "信托公司属于银行业非存款类金融机构。", "a": true, "exp": "在我国金融体系分类中，信托公司属于非存款类金融机构。", "flag": false}, {"id": 27, "q": "SLF主要用于满足金融机构长期流动性需求。", "a": false, "exp": "常备借贷便利（SLF）主要满足金融机构「短期」（1—3个月）大额流动性需求。", "flag": false}, {"id": 28, "q": "预期管理有助于提高货币政策有效性。", "a": true, "exp": "预期管理能提前引导市场行为，显著提高货币政策传导效率。", "flag": false}, {"id": 29, "q": "中央银行是以盈利最大化为经营目标的特殊金融企业。", "a": false, "exp": "中央银行不以盈利最大化为经营目标，而以宏观调控和金融稳定为目标。", "flag": false}, {"id": 30, "q": "在股份公司盈利分配和公司破产清算时优先股股东优先于普通股股东。", "a": true, "exp": "优先股在股利分配和破产清算财产分配时优先于普通股。", "flag": false}, {"id": 31, "q": "期权卖方只有义务、没有权利;期权买方只有权利、没有义务。", "a": true, "exp": "期权买方支付期权费获得选择权；卖方收取期权费承担履约义务。", "flag": false}, {"id": 32, "q": "长期看，一国持续较高的通货膨胀通常会带来本币贬值压力。", "a": true, "exp": "长期看，高通胀削弱本币购买力，按购买力平价理论会带来本币贬值压力。", "flag": false}, {"id": 33, "q": "1994年人民币汇率并轨是我国汇率制度改革的重要节点。", "a": true, "exp": "1994年汇率并轨建立起以市场供求为基础的单一的、有管理的浮动汇率制度。", "flag": false}, {"id": 34, "q": "基准利率是指在整个借贷期内固定不变的利率，而非基准利率是指随市场供求而变动的利率。", "a": false, "exp": "题干混淆了「固定利率/浮动利率」与「基准利率」的概念。", "flag": false}, {"id": 35, "q": "回购市场是指以回购协议方式进行交易的长期资金融通市场。", "a": false, "exp": "回购市场属于货币市场，是「短期」资金融通市场。", "flag": false}, {"id": 36, "q": "同业拆借的资金主要用于弥补银行短期资金的不足、票据清算的差额以及解决临时性资金短缺需要。", "a": true, "exp": "同业拆借主要用于银行调剂短期头寸、弥补票据清算差额和临时性资金短缺。", "flag": false}, {"id": 37, "q": "弗里德曼认为货币需求函数具有相对不稳定的特点。", "a": false, "exp": "弗里德曼认为货币需求函数具有「相对稳定」的特点。", "flag": false}, {"id": 38, "q": "充分就业意味着失业率为零。", "a": false, "exp": "充分就业允许存在正常的摩擦性失业和结构性失业，并不意味着失业率为零。", "flag": false}, {"id": 39, "q": "中央银行的资产流动性要求比商业银行高。", "a": true, "exp": "常见教材表述认为央行作为最后贷款人需保持较高资产流动性；部分教材表述不同，建议核对课程PPT。", "flag": false}, {"id": 40, "q": "我国逆回购协议是指证券出售方与购买方约定一定期限后回购所出售的证券。", "a": false, "exp": "证券出售方约定未来回购称为「正回购」；买入证券并约定未来返售才是「逆回购」。", "flag": false}, {"id": 41, "q": "银行发行承兑汇票属于其资产业务。", "a": false, "exp": "银行签发承兑汇票属于中间业务/表外业务，而非资产业务。", "flag": false}, {"id": 42, "q": "信用体系的发展和完善可以缓解信息不对称问题、降低交易成本、优化资源配置。", "a": true, "exp": "完善的信用体系有助于缓解信息不对称、降低交易成本、优化资源配置。", "flag": false}, {"id": 43, "q": "货币市场是期限在一年期以上的债务工具的发行和交易市场。", "a": false, "exp": "货币市场是期限在「一年以内」的短期资金融通市场；一年以上是资本市场。", "flag": false}, {"id": 44, "q": "货币数量规则的灵活性强，可随时根据市场变化调整。", "a": false, "exp": "货币数量规则强调纪律性和可预期性，灵活性弱于相机抉择。", "flag": false}, {"id": 45, "q": "固定利率多用于长期借贷，浮动利率多用于短期借贷。", "a": false, "exp": "正好说反：固定利率多用于短期借贷，浮动利率多用于长期借贷以分散利率风险。", "flag": false}, {"id": 46, "q": "商业银行的转贴现业务由于交易主体的信用更高，其贴现率比企业和商业银行之间的贴现业务的贴现率要更高一些。", "a": false, "exp": "转贴现交易主体是商业银行，信用更高、风险更低，其贴现率通常「更低」。", "flag": false}, {"id": 47, "q": "现金交易说主要从宏观视角出发，研究全社会的货币需求量，而现金余额说则是一种微观货币需求理论，注重分析微观经济主体的货币需求动机。", "a": true, "exp": "费雪现金交易说偏宏观总量，剑桥现金余额说更侧重微观持币动机。", "flag": false}, {"id": 48, "q": "有价证券从发行者手中转移到投资者手中，这类交易属于二级市场交易。", "a": false, "exp": "证券从发行者手中转移到投资者手中属于「一级市场（发行市场）」交易。", "flag": false}, {"id": 49, "q": "基础货币是中央银行负债。", "a": true, "exp": "基础货币（流通中现金和准备金存款）记在央行资产负债表的负债端。", "flag": false}, {"id": 50, "q": "通货比率通常取决于商业银行的经营决策行为。", "a": false, "exp": "通货比率（现金漏损率）主要取决于「社会公众」的持币习惯和行为。", "flag": false}, {"id": 51, "q": "货币政策中间目标要具备可控性和可测性。", "a": true, "exp": "货币政策中间目标通常需要满足可测性、可控性和相关性。", "flag": false}, {"id": 52, "q": "金融机构发挥资源配置功能主要体现在创新金融工具、将货币转化成资本和缓解金融资源的稀缺性三个方面。", "a": true, "exp": "金融学教材关于金融机构资源配置功能的常见概括表述。", "flag": false}, {"id": 53, "q": "远期合约和期货合约都是在交易所内集中交易的标准化合约。", "a": false, "exp": "远期合约是「场外」非标准化合约；只有期货合约才是场内标准化合约。", "flag": false}, {"id": 54, "q": "纸币可以流通，是国家法律赋予的能力。", "a": true, "exp": "纸币本身的价值远低于面值，其流通能力由国家法律（法偿性）赋予。", "flag": false}, {"id": 55, "q": "银行汇票、支票仅仅是一种支付手段，不具备融资功能，也不具备买卖功能。", "a": true, "exp": "题干侧重其支付结算工具属性，区别于可贴现融资的商业汇票。", "flag": false}, {"id": 56, "q": "利率平价理论说明两国利率差异与汇率变动预期之间存在联系。", "a": true, "exp": "利率平价理论揭示了两国利差与远期汇率/汇率预期变动之间的均衡关系。", "flag": false}, {"id": 57, "q": "剑桥方程式重点分析了货币作为交易媒介职能所需要的货币数量。", "a": false, "exp": "交易媒介职能是费雪交易方程式的重点；剑桥方程式更强调货币的「价值储藏」职能。", "flag": false}, {"id": 58, "q": "布雷顿森林体系提出了英镑与黄金直接挂钩、其他会员国货币与英镑挂钩。", "a": false, "exp": "布雷顿森林体系是「美元」与黄金挂钩，其他会员国货币与美元挂钩。", "flag": false}, {"id": 59, "q": "中央银行从事“存、放、汇”银行业务的对象是商业银行和其他商业企业。", "a": false, "exp": "央行是“银行的银行”，不直接面向普通商业企业办理存、放、汇业务。", "flag": false}, {"id": 60, "q": "存款负债是商业银行最主要和最稳定的资金来源。", "a": true, "exp": "存款负债是商业银行最主要、最稳定的资金来源。", "flag": false}, {"id": 61, "q": "凯恩斯认为，投机性货币需求与利率呈正相关关系。", "a": false, "exp": "利率越高，持有货币机会成本越大，投机性货币需求越小，二者呈「负相关」。", "flag": false}, {"id": 62, "q": "一般而言，市场利率上升，意味着人们持有货币的机会成本下降。", "a": false, "exp": "市场利率上升，放弃的利息收益增加，持有货币的机会成本「上升」。", "flag": false}, {"id": 63, "q": "贷款出售是指银行将其贷款转售给中央银行。", "a": false, "exp": "贷款出售是指银行将其贷款转让给「其他金融机构或投资者」，而非中央银行。", "flag": false}, {"id": 64, "q": "再贴现政策中，央行处于主动地位。", "a": false, "exp": "再贴现由商业银行主动申请，央行在其中处于相对「被动」地位。", "flag": false}, {"id": 65, "q": "从内涵上看，金融是服务于人类生产和消费过程，在不确定环境中进行的货币资金流通与资源跨期配置。", "a": true, "exp": "现代金融学关于金融内涵的概括性定义。", "flag": false}, {"id": 66, "q": "根据传统货币数量理论，货币数量的变动必然引起物价水平作同方向的变动。", "a": true, "exp": "传统货币数量论假设 V 和 Y（或 T）不变，货币量变动必然引起物价同方向变动。", "flag": false}, {"id": 67, "q": "保险公司可以在股市下跌时提供保险产品来防范股票下跌的风险。", "a": false, "exp": "股市下跌属于投机性/系统性风险，一般不符合保险的可保风险条件。", "flag": false}, {"id": 68, "q": "银本位制下出现了“劣币驱逐良币”的现象。", "a": false, "exp": "“劣币驱逐良币”（格雷欣法则）出现在「金银复本位制」下，而非银本位制。", "flag": false}, {"id": 69, "q": "固定汇率制度下，中央银行通常无需持有外汇储备。", "a": false, "exp": "固定汇率制度下，央行必须持有充足外汇储备以随时干预市场、维持汇率。", "flag": false}, {"id": 70, "q": "同业拆借的期限一般在一年以上。", "a": false, "exp": "同业拆借属于货币市场工具，期限一般在「一年以内」，多为隔夜或数天。", "flag": false}, {"id": 71, "q": "短期资本流动、利率和预期都可能影响短期汇率波动。", "a": true, "exp": "短期内，资本流动、利差和市场预期是影响汇率波动的重要因素。", "flag": false}, {"id": 72, "q": "债券回购交易实质是一种以有价证券作为抵押品拆借资金的信用行为。", "a": true, "exp": "债券回购交易的实质是以有价证券为抵押进行的短期资金融通。", "flag": false}, {"id": 73, "q": "货币市场工具的交易期限一般在一年以上。", "a": false, "exp": "货币市场工具的交易期限一般在「一年以内」。", "flag": false}, {"id": 74, "q": "实际利率是以实物为标准计算的，即物价不变，货币购买力不变条件下的利率。", "a": true, "exp": "实际利率是剔除了通货膨胀/物价变动因素后的利率。", "flag": false}, {"id": 75, "q": "金融衍生工具是为规避风险而产生的金融创新但是从现实看金融衍生工具的产生只是放大了风险。", "a": false, "exp": "说“只是放大了风险”过于绝对；衍生工具既可用于对冲风险，也可能因投机杠杆放大风险。", "flag": false}, {"id": 76, "q": "弗里德曼的现代货币数量说是在批判凯恩斯流动性偏好理论基础上对传统货币数量论的继承和发展。", "a": true, "exp": "弗里德曼在批判凯恩斯理论的基础上，结合资产选择视角发展了现代货币数量说。", "flag": false}, {"id": 77, "q": "大额定期存单不记名、可以提前支取和流通转让。", "a": false, "exp": "大额可转让定期存单（CDs）不记名、可流通转让，但「不能提前支取」。", "flag": false}, {"id": 78, "q": "弗里德曼认为，货币需求是相对稳定的，因此应当实行“单一规则”的货币政策。", "a": true, "exp": "弗里德曼认为货币需求函数稳定，因此主张按固定增速供给货币的“单一规则”。", "flag": false}, {"id": 79, "q": "中国经济学家黄达将金融划分为广义金融和狭义金融。", "a": true, "exp": "我国金融学者黄达在《金融学》中对金融作了广义与狭义的区分。", "flag": false}, {"id": 80, "q": "如果认为货币供给为内生变量，则货币当局是无法通过货币政策来决定货币供给，货币政策的调节作用是有限的。", "a": true, "exp": "内生论认为货币供给主要由经济体系内部决定，央行的主动调节能力有限。", "flag": false}, {"id": 81, "q": "中央银行作为特殊的金融机构，一般不经营商业银行和其他金融机构的普通金融业务。", "a": true, "exp": "央行作为特殊金融机构，一般不与商业银行争利、不办普通商业金融业务。", "flag": false}, {"id": 82, "q": "实际汇率比名义汇率更能反映一国商品的国际竞争力。", "a": true, "exp": "实际汇率剔除了两国物价/通胀差异，更能反映商品的真实国际竞争力。", "flag": false}, {"id": 83, "q": "中央银行是不以营利为目的的金融管理部门，按照自愿、有偿的原则吸收法定存款准备金。", "a": false, "exp": "法定存款准备金是法律规定商业银行「强制」缴存的，并非自愿原则。", "flag": false}, {"id": 84, "q": "各国的法定货币都可以在中国境内使用。", "a": false, "exp": "我国境内的法定货币只有人民币，外币不能直接在中国境内流通使用。", "flag": false}, {"id": 85, "q": "人民币发行业务是中国人民银行的基本负债业务。", "a": false, "exp": "【学习通官方答案：错】本题按原题库记为“错”（注意与常规教材“货币发行是央行负债业务”的表述不同，考试以原题库为准）。", "flag": false}, {"id": 86, "q": "债券是低收益低风险，股票是高收益高风险。", "a": true, "exp": "相对而言，一般金融教材将债券概括为低风险低收益，股票为高风险高收益。", "flag": false}, {"id": 87, "q": "价格一定时，商品经济越发达，要求交换的商品数量越大，对作为交易媒介和支付手段的货币需求越小。", "a": false, "exp": "商品交换量越大，对作为交易媒介和支付手段的货币需求「越大」。", "flag": false}, {"id": 88, "q": "商业银行在经营过程中一定要注意流动性风险，因为商业银行投资的金融资产流动性越高，则安全性越高，盈利性就越强。", "a": false, "exp": "流动性、安全性与「盈利性」之间往往存在冲突，流动性越高通常盈利性越低。", "flag": false}, {"id": 89, "q": "“一手交钱一手交货”体现了货币的价值尺度功能。", "a": false, "exp": "“一手交钱一手交货”体现的是货币的「流通手段」职能，而非价值尺度。", "flag": false}, {"id": 90, "q": "购买力平价理论主要用于解释汇率的短期剧烈波动。", "a": false, "exp": "购买力平价理论主要用于解释「长期」汇率的决定与变动。", "flag": false}, {"id": 91, "q": "人寿保险公司属于一国的存款型金融中介机构。", "a": false, "exp": "人寿保险公司属于「契约型/非存款型」金融机构。", "flag": false}, {"id": 92, "q": "最具流动性的现金和活期存款被称为狭义货币。", "a": true, "exp": "流通中现金与活期存款流动性最强，构成狭义货币（M1）。", "flag": false}, {"id": 93, "q": "中央银行是金融体系的核心，在一国金融调控中居于主导地位。", "a": true, "exp": "中央银行是一国金融体系的核心，居于金融宏观调控的主导地位。", "flag": false}, {"id": 94, "q": "单利计算法计算简单、方便，一般适用于长期借贷。", "a": false, "exp": "单利法一般适用于「短期」借贷；长期借贷通常采用复利。", "flag": false}, {"id": 95, "q": "根据“不可能三角”，一国可以同时完全实现资本自由流动、汇率稳定和货币政策独立。", "a": false, "exp": "“不可能三角”表明资本自由流动、汇率稳定、货币政策独立三者最多只能同时实现两个。", "flag": false}, {"id": 96, "q": "当人们预期利率下降时，货币需求会大量增加，甚至形成流动性陷阱。", "a": false, "exp": "预期利率「上升」（债券价格将跌）时人们才会大量持币；流动性陷阱发生在利率已低到极点时。", "flag": false}, {"id": 97, "q": "间接融资的方式有助于缓解信息不对称带来的风险。", "a": true, "exp": "间接融资中银行等中介的专业审查有助于缓解信息不对称带来的风险。", "flag": false}, {"id": 98, "q": "现代商业银行资产与负债的管理，就其理论和实践的发展来看，经历了从单独的资产管理和负债管理到资产负债联合管理的过程。", "a": true, "exp": "商业银行经营管理理论依次经历了资产管理、负债管理和资产负债综合管理阶段。", "flag": false}, {"id": 99, "q": "中央银行的资本所有制决定其控制权的归属问题。", "a": false, "exp": "资本所有制并不必然决定控制权归属（如美联储为私人持股但受政府与国会制约）。", "flag": false}, {"id": 100, "q": "中央银行不仅能有效控制基础货币，并能绝对有效地控制货币乘数。", "a": false, "exp": "货币乘数受商业银行和公众行为影响，央行无法「绝对有效」地控制。", "flag": false}, {"id": 101, "q": "货币政策操作目标是央行货币政策工具直接调控的对象。", "a": true, "exp": "操作目标是央行货币政策工具可以直接调控的近期目标（如准备金、短期利率）。", "flag": false}, {"id": 102, "q": "金融交易的对象是流动性低的金融资产。", "a": false, "exp": "金融交易对象涵盖各种流动性程度的金融资产，并非仅指流动性低的资产。", "flag": false}, {"id": 103, "q": "货币数量规则认为“通货膨胀无论何时何地都是一种货币现象”。", "a": true, "exp": "这是弗里德曼的名言，也是货币主义/货币数量规则的核心论断。", "flag": false}, {"id": 104, "q": "金融衍生工具产生的最基本原因是规避风险。", "a": true, "exp": "金融衍生工具最初是为了转移和对冲价格、利率、汇率等风险而产生的。", "flag": false}, {"id": 105, "q": "商业银行派生存款的能力，与其超额存款准备金率成正比。", "a": false, "exp": "超额存款准备金率越高，货币乘数越小，派生存款能力「越弱（成反比）」。", "flag": false}, {"id": 106, "q": "金融市场是指提供资金融通和金融资产交易的场所或机制的总合。", "a": true, "exp": "金融市场是资金融通和金融资产交易的场所或机制的总和。", "flag": false}, {"id": 107, "q": "远期汇率与即期汇率完全无关，因此不能进行比较分析。", "a": false, "exp": "远期汇率与即期汇率通过升贴水和利率平价密切联系，完全可以进行对比分析。", "flag": false}, {"id": 108, "q": "买入看涨期权的投资者，如果一直持有该合约，则在未来拥有买入标的资产的权利，但不承担必须买入的义务。", "a": true, "exp": "看涨期权买方拥有在未来按约定价格买入标的资产的权利，但没有必须履行的义务。", "flag": false}, {"id": 109, "q": "当中央银行发行债券时，可以增加金融系统中的流动性，紧缩货币供应量。", "a": false, "exp": "央行发行债券（如央票）会「减少/回笼」金融体系中的流动性，从而紧缩货币供应。", "flag": false}, {"id": 110, "q": "金币本位制是最早也是最典型的金本位制。", "a": true, "exp": "金币本位制是最早也是最典型的金本位制形式。", "flag": false}, {"id": 111, "q": "当金融市场资金过剩时，中央银行可以通过买进有价证券的方式，实现减少货币供给的目的。", "a": false, "exp": "资金过剩时，央行应「卖出」有价证券以回笼资金、减少货币供给。", "flag": false}, {"id": 112, "q": "在预期通货膨胀率上升时，市场利率水平会有很强的上升趋势;在预期通货膨胀率下降时，市场利率水平也趋于下降。", "a": true, "exp": "费雪效应表明预期通胀率与名义市场利率同向变动。", "flag": false}, {"id": 113, "q": "金块本位制下，金币可以自由铸造、自由熔化。", "a": false, "exp": "金币自由铸造、自由熔化是「金币本位制」的特征，金块本位制下无金币流通。", "flag": false}, {"id": 114, "q": "基础货币是指流通中通货与活期存款之和。", "a": false, "exp": "基础货币是流通中现金与「准备金存款」之和；现金与活期存款之和是狭义货币 M1。", "flag": false}, {"id": 115, "q": "我国现行人民币汇率制度属于有管理的浮动汇率制。", "a": true, "exp": "我国现行人民币汇率制度是以市场供求为基础、参考一篮子货币调节的「有管理的浮动汇率制」。", "flag": false}, {"id": 116, "q": "在资本市场上交易的金融工具具有流动性强、风险大和收益高的特点。", "a": false, "exp": "与货币市场工具相比，资本市场工具期限长，因此「流动性相对较弱」、风险大、收益高。", "flag": false}, {"id": 117, "q": "2005年人民币汇率形成机制改革后，人民币仍实行单一盯住美元。", "a": false, "exp": "2005年汇改后，人民币改为参考一篮子货币进行调节，不再单一盯住美元。", "flag": false}, {"id": 118, "q": "金融创新不断出现，良好流动性的金融工具涌现，货币统计口径也会不断变化。", "a": true, "exp": "金融创新使高流动性资产不断涌现，央行会随之调整货币统计口径。", "flag": false}, {"id": 119, "q": "MV=PT 是现金余额说的公式。", "a": false, "exp": "MV=PT 是「现金交易说（费雪方程式）」公式；现金余额说是剑桥方程式 M=kPY。", "flag": false}, {"id": 120, "q": "商业银行存款创造主要是指派生存款的创造，而非原始存款的创造。", "a": true, "exp": "商业银行的存款创造机制主要指在原始存款基础上创造出派生存款。", "flag": false}, {"id": 121, "q": "发放贷款和吸收存款都是银行信用。", "a": true, "exp": "商业银行吸收存款和发放贷款均属于典型的银行信用活动。", "flag": false}, {"id": 122, "q": "信用制度越发达，会导致人们对货币的需求减少。", "a": true, "exp": "信用制度越发达，非现金支付越普及，人们所需的交易性现金持有会减少。", "flag": false}, {"id": 123, "q": "商业票据是由一些大型商业银行或者大型企业发行的以短期融资为目的的债务工具。", "a": true, "exp": "部分国内教材采用此广义说法；严格区分时商业票据多指大型工商企业发行的短期无担保票据，建议核对PPT。", "flag": false}, {"id": 124, "q": "商业银行在发放贷款时要求有充足抵押品是用于对冲市场风险。", "a": false, "exp": "贷款要求抵押品主要用于防范「信用风险（违约风险）」，而非市场风险。", "flag": false}, {"id": 125, "q": "由于现代中央银行是国家机构的一部分，所以中央银行可以经常向财政部提供直接贷款，弥补财政赤字。", "a": false, "exp": "我国《中国人民银行法》等法律禁止央行直接向财政部透支或提供直接贷款弥补赤字。", "flag": false}, {"id": 126, "q": "公开市场操作是央行最常用的货币政策工具。", "a": true, "exp": "公开市场操作灵活、主动、可逆，是现代央行最常用的常规货币政策工具。", "flag": false}, {"id": 127, "q": "一般来说，基础货币和货币乘数是中央银行能够完全控制的。", "a": false, "exp": "央行对货币乘数无法完全控制，对基础货币也受外汇占款等因素部分制约。", "flag": false}, {"id": 128, "q": "逆周期因子的引入有助于对冲外汇市场中的顺周期行为。", "a": true, "exp": "逆周期因子可缓解外汇市场中的“羊群效应”和顺周期波动。", "flag": false}, {"id": 129, "q": "金融市场中的二级市场又被称为发行市场。", "a": false, "exp": "「一级市场」又称发行市场；二级市场又称流通/交易市场。", "flag": false}, {"id": 130, "q": "我国目前以数量型调控为主。", "a": false, "exp": "我国货币政策调控正从数量型向价格型转型，题干一般判错；若题库较旧可能判对，请核对课程PPT。", "flag": false}, {"id": 131, "q": "结构性货币政策工具具有定向调节功能。", "a": true, "exp": "结构性货币政策工具（如支农支小再贷款等）具有定向调节功能。", "flag": false}, {"id": 132, "q": "货币乘数的大小与现金漏损率、超额准备金率、法定存款准备金率均成反比关系。", "a": true, "exp": "货币乘数公式分母含现金漏损率、法定及超额准备金率，均与乘数成反比。", "flag": false}, {"id": 133, "q": "货币在执行流通手段时，必须是现实的而且是足值的货币。", "a": false, "exp": "货币执行流通手段时必须是现实的货币，但不一定是足值的货币（纸币即可）。", "flag": false}, {"id": 134, "q": "对于美式期权，持有人只能在到期日当天行权，不能提前行权。", "a": false, "exp": "只能在到期日当天行权的是「欧式期权」；美式期权可在到期日及之前任意一天行权。", "flag": false}, {"id": 135, "q": "利率市场化就是指中央银行完全放弃对利率的调控，利率完全由市场决定。", "a": false, "exp": "利率市场化并非央行完全不管，央行仍通过政策利率体系引导市场利率。", "flag": false}, {"id": 136, "q": "自由浮动汇率制度下，汇率完全不受政府政策影响。", "a": false, "exp": "即便在自由浮动汇率制下，政府的货币与财政政策仍会间接影响汇率水平。", "flag": false}, {"id": 137, "q": "直接融资是指资金盈余方通过金融中介机构向资金短缺方提供资金。", "a": false, "exp": "通过金融中介机构向资金短缺方提供资金的是「间接融资」。", "flag": false}, {"id": 138, "q": "现金交易说中，k为以货币形式持有的收入与财富占总收入与总财富的比例。", "a": false, "exp": "k 为「现金余额说（剑桥方程式）」中的参数，不是现金交易说。", "flag": false}, {"id": 139, "q": "中央银行是发行的银行，除中央银行外任何其他金融机构的行为都不会影响货币供给。", "a": false, "exp": "商业银行的派生存款创造以及公众持币行为都会显著影响货币供给。", "flag": false}, {"id": 140, "q": "再贴现是指银行以贴现购得的没有到期的票据再次转让给其他商业银行的行为。", "a": false, "exp": "转让给其他商业银行叫「转贴现」；转让给「中央银行」才叫再贴现。", "flag": false}, {"id": 141, "q": "金融交易的对象是一般商品，如粮食、钢铁等。", "a": false, "exp": "金融交易的对象是货币资金与金融资产，而不是粮食、钢铁等一般商品。", "flag": false}, {"id": 142, "q": "货币供应量属于货币政策操作目标。", "a": false, "exp": "货币供应量属于货币政策的「中介目标」，而非操作目标。", "flag": false}, {"id": 143, "q": "新三板精选层市场属于场外资本市场。", "a": false, "exp": "【学习通官方答案：错】2021年新三板精选层已平移设立北京证券交易所，转为场内市场，因此本题判错。", "flag": false}, {"id": 144, "q": "因为考虑了通货膨胀因素，所以名义利率必然高于实际利率。", "a": false, "exp": "当通货紧缩（通胀率为负）时，名义利率会低于实际利率，“必然高于”错误。", "flag": false}, {"id": 145, "q": "商业信用的债权人是工商企业，债务人是消费者。", "a": false, "exp": "商业信用是「工商企业之间」提供的信用；企业对消费者的信用是消费信用。", "flag": false}, {"id": 146, "q": "在一个经济体中，居民部门通常是资金短缺方，企业部门和政府部门通常是资金盈余方。", "a": false, "exp": "通常「居民部门」是资金盈余方，企业部门和政府部门多为资金短缺方。", "flag": false}, {"id": 147, "q": "凯恩斯认为，利率仅仅决定于两个因素:货币供给与货币需求。", "a": true, "exp": "凯恩斯的流动性偏好利率理论认为，利率决定于货币供给与货币需求。", "flag": false}, {"id": 148, "q": "在间接融资中，资金融入方是融资风险的直接承担者。", "a": false, "exp": "教材一般表述为：间接融资中风险主要由「金融中介机构（如银行）」直接承担。", "flag": false}, {"id": 149, "q": "金融机构是金融活动的重要参与者，商业银行和金融控股公司都属于金融机构。", "a": true, "exp": "商业银行与金融控股公司都属于金融机构。", "flag": false}, {"id": 150, "q": "互助信用是以营利为目的的信用形式。", "a": false, "exp": "互助信用强调成员互助合作，不以营利为目的。", "flag": false}, {"id": 151, "q": "低股价的股票一定比高股价的股票更有投资价值。", "a": false, "exp": "股价高低不代表估值高低，投资价值取决于公司基本面与估值水平。", "flag": false}, {"id": 152, "q": "只要商业银行具备了部分准备金制度，商业银行就可以创造派生存款。", "a": false, "exp": "除部分准备金制度外，还需要非现金结算、有效贷款需求等条件，“只要…就…”太绝对。", "flag": false}, {"id": 153, "q": "在国际金融市场上，只要等于 LIBOR 的贷款利率就被视为优惠利率。", "a": false, "exp": "LIBOR 是伦敦同业拆借基准利率，银行对优质客户一般在此基础上加点，并非等于即为优惠利率。", "flag": false}, {"id": 154, "q": "中国货币政策始终以单一目标制为主。", "a": false, "exp": "我国货币政策采用「多目标制」（保持货币币值稳定，并以此促进经济增长）。", "flag": false}, {"id": 155, "q": "货币需求就是人们持有货币的愿望，不考虑人们是否有足够的能力来持有货币。", "a": false, "exp": "货币需求是具有支付能力约束的「有效需求」，必须同时考虑愿望和能力。", "flag": false}, {"id": 156, "q": "在中央银行负债业务中，货币发行和准备金存款直接构成了基础货币。", "a": true, "exp": "央行负债业务中的货币发行和准备金存款直接构成了基础货币。", "flag": false}, {"id": 157, "q": "银行票据可以由企业和个人进行签发。", "a": false, "exp": "银行票据（银行汇票、银行本票）由「银行」签发；企业和个人不能签发银行票据。", "flag": false}, {"id": 158, "q": "最后贷款人意味着中央银行是整个金融机构和非银行社会大众的最后资金提供者。", "a": false, "exp": "中央银行只是「金融机构/商业银行」的最后贷款人，不直接面对社会大众。", "flag": false}, {"id": 159, "q": "实收资本、资本公积、盈余公积、未分配利润均为核心一级资本。", "a": true, "exp": "实收资本、资本公积、盈余公积、未分配利润均属于核心一级资本。", "flag": false}, {"id": 160, "q": "直接标价法下，汇率数值上升通常意味着本币贬值。", "a": true, "exp": "直接标价法下（1外币=X本币），数值 X 上升表示本币贬值、外币升值。", "flag": false}, {"id": 161, "q": "再贴现是中央银行向商业银行融通资金的一种方式。", "a": true, "exp": "再贴现是中央银行向商业银行融通资金的传统渠道之一。", "flag": false}, {"id": 162, "q": "一般来说，商业银行的资金来源中自有资本所占比重较小。", "a": true, "exp": "商业银行是高杠杆金融机构，资金来源中自有资本占比很小，主要靠负债。", "flag": false}, {"id": 163, "q": "在凯恩斯的货币需求理论中，货币流动速度V是稳定的。", "a": false, "exp": "凯恩斯认为投机性货币需求随利率变动而波动，货币流通速度 V 并不稳定。", "flag": false}, {"id": 164, "q": "公司制证券交易所，它是由银行、证券公司、投资信托机构及各类公营、私营公司共同出资组建起来的公司法人。目前，我国沪深交易所采用的是公司制形式。", "a": false, "exp": "我国上海和深圳证券交易所采用的是「会员制」，而非公司制。", "flag": false}, {"id": 165, "q": "金融期货交易是以约定的价格在未来某一时间完成交易的方式。", "a": true, "exp": "金融期货是在约定未来时间按约定价格进行交易的标准化合约。", "flag": false}, {"id": 166, "q": "国家信用是政府以债权人或债务人身份参加的信用活动。", "a": true, "exp": "国家信用是指政府以债务人或债权人身份参与的信用活动。", "flag": false}, {"id": 167, "q": "单一规则主张根据经济形势灵活调整政策。", "a": false, "exp": "单一规则主张按固定增速投放货币，反对根据经济形势随意相机抉择。", "flag": false}, {"id": 168, "q": "国库券的发行方式通常采用贴现方式，通过拍卖形式进行，即通过投标人的直接竞价来确定国库券的发行价格，发行人按照投标人报价从高到低排列，直到达到需要发行的数额为止。", "a": true, "exp": "国库券通常以贴现方式拍卖发行，按投标报价从高到低配售至发行额满。", "flag": false}, {"id": 169, "q": "普通股股东要求分配公司资产的权利是任意的，可以在任何时间提出。", "a": false, "exp": "普通股股东只能在法定分红或公司清算等情况下分配资产，不能随时任意要求分配。", "flag": false}, {"id": 170, "q": "弗里德曼认为，影响货币需求的重要因素是实际收入水平。", "a": false, "exp": "弗里德曼强调影响货币需求的最重要因素是「恒久性收入（持久性收入）」，而非当期实际收入，建议核对PPT。", "flag": false}, {"id": 171, "q": "转贴现是指贴现银行在需要资金时，将已贴现的未到期票据向中央银行贴现的票据转让行为。", "a": false, "exp": "向中央银行转让未到期已贴现票据叫「再贴现」；向其他商业银行转让才是转贴现。", "flag": false}, {"id": 172, "q": "相对于普通股，优先股拥有更多公司的权利。", "a": false, "exp": "优先股一般没有表决权，在公司治理权利上通常少于普通股。", "flag": false}, {"id": 173, "q": "通过发行资本工具的方式来扩充资本充足率的策略成为分子策略。", "a": true, "exp": "资本充足率 = 资本 / 风险加权资产，扩充资本工具属于「分子策略」。", "flag": false}, {"id": 174, "q": "银行的中间业务主要赚取利息收入、手续费收入等，所获得的利润不承担风险。", "a": false, "exp": "中间业务主要赚取手续费和佣金，而非利息收入，且部分表外业务也存在风险。", "flag": false}, {"id": 175, "q": "物价稳定是指物价水平固定不变。", "a": false, "exp": "物价稳定是指一般物价水平在较低且温和的幅度内波动，并非绝对固定不变。", "flag": false}, {"id": 176, "q": "虽然债券的期限不同，但它们的利率却随时间一起波动。", "a": true, "exp": "这是利率期限结构的典型经验事实之一：不同期限债券利率往往同向波动。", "flag": false}];
+const Q_MAP = new Map(QUESTIONS.map(q => [q.id, q]));
+const STORAGE_KEY = "finance_quiz_176_v1";
+
+let state = {
+  answers: {},      // { qId: true/false (user's latest choice) }
+  wrongs: [],         // array of qId
+  stars: [],          // array of qId
+  mode: "seq",        // seq | rand | wrong | browse
+  seqIdx: 0,
+  randOrder: [],
+  randIdx: 0,
+  wrongIdx: 0,
+  starIdx: 0,
+  lastSyncAt: null,
+  dirtySinceSync: false,
+  autoNext: true,
+  theme: "light",
+  browseFilter: "all",
+  searchText: ""
+};
+
+let autoTimer = null;
+let revealedCurrent = false;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...state, ...parsed };
+    }
+  } catch (e) {}
+  if (!Array.isArray(state.randOrder) || state.randOrder.length !== QUESTIONS.length) {
+    state.randOrder = shuffle(QUESTIONS.map(q => q.id));
+  }
+  if (state.theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.getElementById("btn-theme").textContent = "☀️";
+  }
+  document.getElementById("chk-auto-next").checked = !!state.autoNext;
+}
+
+function saveState() {
+  try {
+    const raw = JSON.stringify(state);
+    localStorage.setItem(STORAGE_KEY, raw);
+    localStorage.setItem(STORAGE_KEY + "_backup", raw);
+  } catch (e) {}
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+function getCurrentList() {
+  if (state.mode === "seq") return QUESTIONS.map(q => q.id);
+  if (state.mode === "rand") return state.randOrder;
+  if (state.mode === "wrong") return state.wrongs;
+  if (state.mode === "star") return state.stars;
+  return [];
+}
+
+function getCurrentIdx() {
+  if (state.mode === "seq") return state.seqIdx;
+  if (state.mode === "rand") return state.randIdx;
+  if (state.mode === "wrong") return state.wrongIdx;
+  if (state.mode === "star") return state.starIdx;
+  return 0;
+}
+
+function setCurrentIdx(idx) {
+  const list = getCurrentList();
+  if (!list.length) return;
+  const clamped = Math.max(0, Math.min(list.length - 1, idx));
+  if (state.mode === "seq") state.seqIdx = clamped;
+  else if (state.mode === "rand") state.randIdx = clamped;
+  else if (state.mode === "wrong") state.wrongIdx = clamped;
+  else if (state.mode === "star") state.starIdx = clamped;
+}
+
+function updateStats() {
+  const doneIds = Object.keys(state.answers);
+  const done = doneIds.length;
+  let right = 0;
+  for (const id of doneIds) {
+    const q = Q_MAP.get(Number(id));
+    if (q && state.answers[id] === q.a) right++;
+  }
+  document.getElementById("stat-done").textContent = `${done}/${QUESTIONS.length}`;
+  document.getElementById("stat-acc").textContent = done ? `${Math.round(right / done * 100)}%` : "--";
+  document.getElementById("stat-wrong").textContent = String(state.wrongs.length);
+  document.getElementById("stat-star").textContent = String(state.stars.length);
+  document.getElementById("tab-wrong-cnt").textContent = state.wrongs.length ? `(${state.wrongs.length})` : "";
+  document.getElementById("progress-fill").style.width = `${(done / QUESTIONS.length) * 100}%`;
+}
+
+function render() {
+  updateStats();
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === state.mode);
+  });
+
+  const quizView = document.getElementById("quiz-view");
+  const quizEmpty = document.getElementById("quiz-empty");
+  const browseView = document.getElementById("browse-view");
+
+  if (state.mode === "browse") {
+    quizView.style.display = "none";
+    quizEmpty.style.display = "none";
+    browseView.style.display = "block";
+    renderBrowse();
+    return;
+  }
+
+  browseView.style.display = "none";
+  const list = getCurrentList();
+  if (!list.length) {
+    quizView.style.display = "none";
+    quizEmpty.style.display = "block";
+    document.getElementById("empty-title").textContent = state.mode === "star" ? "收藏夹目前是空的！" : "错题本目前是空的！";
+    return;
+  }
+  quizView.style.display = "block";
+  quizEmpty.style.display = "none";
+
+  const idx = Math.min(getCurrentIdx(), list.length - 1);
+  setCurrentIdx(idx);
+  const q = Q_MAP.get(list[idx]);
+  revealedCurrent = false;
+
+  const modeLabel = state.mode === "star" ? "收藏 · " : (state.mode === "wrong" ? "错题 · " : "");
+  document.getElementById("q-index-badge").textContent = `${modeLabel}第 ${idx + 1} / ${list.length} 题`;
+  document.getElementById("q-orig-badge").textContent = `原题 #${q.id}`;
+  document.getElementById("q-flag-badge").style.display = q.flag ? "inline-flex" : "none";
+  document.getElementById("q-text").textContent = q.q;
+
+  const isStar = state.stars.includes(q.id);
+  const starBtn = document.getElementById("btn-star");
+  starBtn.textContent = isStar ? "★ 已收藏" : "☆ 收藏";
+  starBtn.style.color = isStar ? "var(--warn)" : "var(--text-muted)";
+
+  document.getElementById("btn-remove-wrong").style.display =
+    state.mode === "wrong" ? "inline-flex" : "none";
+
+  const btnT = document.getElementById("btn-true");
+  const btnF = document.getElementById("btn-false");
+  btnT.className = "choice-btn";
+  btnF.className = "choice-btn";
+  btnT.disabled = false;
+  btnF.disabled = false;
+
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+
+  // Show prior answer state when returning to a question in seq/rand (not wrong mode so user can re-practice)
+  if (state.mode !== "wrong" && Object.prototype.hasOwnProperty.call(state.answers, q.id)) {
+    applyFeedback(q, state.answers[q.id], false);
+  }
+
+  document.getElementById("btn-prev").disabled = idx === 0;
+  document.getElementById("btn-next").textContent = idx === list.length - 1 ? "最后一题" : "下一题 →";
+}
+
+function applyFeedback(q, userAns, allowAutoNext) {
+  const btnT = document.getElementById("btn-true");
+  const btnF = document.getElementById("btn-false");
+  const fb = document.getElementById("feedback");
+  const isRight = userAns === q.a;
+
+  btnT.classList.remove("is-correct", "is-wrong");
+  btnF.classList.remove("is-correct", "is-wrong");
+  if (q.a === true) btnT.classList.add("is-correct");
+  else btnF.classList.add("is-correct");
+  if (!isRight) {
+    if (userAns === true) btnT.classList.add("is-wrong");
+    else btnF.classList.add("is-wrong");
+  }
+
+  fb.className = "feedback show " + (isRight ? "ok" : "bad");
+  document.getElementById("fb-status").textContent = isRight ? "✓ 回答正确" : "✗ 回答错误";
+  document.getElementById("fb-answer").textContent = `参考答案：${q.a ? "对" : "错"}`;
+  document.getElementById("fb-exp").textContent = q.exp;
+
+  clearTimeout(autoTimer);
+  if (allowAutoNext && isRight && state.autoNext) {
+    const list = getCurrentList();
+    if (getCurrentIdx() < list.length - 1) {
+      autoTimer = setTimeout(() => goNext(), 580);
+    }
+  }
+}
+
+function handleAnswer(val) {
+  if (state.mode === "browse") return;
+  const list = getCurrentList();
+  if (!list.length) return;
+  const q = Q_MAP.get(list[getCurrentIdx()]);
+  if (!q) return;
+
+  state.answers[q.id] = val;
+  if (val !== q.a) {
+    if (!state.wrongs.includes(q.id)) state.wrongs.push(q.id);
+  }
+  saveState();
+  updateStats();
+  applyFeedback(q, val, true);
+}
+
+function revealAnswer() {
+  if (state.mode === "browse") return;
+  const list = getCurrentList();
+  if (!list.length) return;
+  const q = Q_MAP.get(list[getCurrentIdx()]);
+  const fb = document.getElementById("feedback");
+  if (revealedCurrent) {
+    fb.classList.remove("show");
+    document.getElementById("btn-true").classList.remove("is-correct", "is-wrong");
+    document.getElementById("btn-false").classList.remove("is-correct", "is-wrong");
+    revealedCurrent = false;
+    return;
+  }
+  revealedCurrent = true;
+  (q.a ? document.getElementById("btn-true") : document.getElementById("btn-false")).classList.add("is-correct");
+  fb.className = "feedback show";
+  document.getElementById("fb-status").textContent = "参考解析";
+  document.getElementById("fb-answer").textContent = `参考答案：${q.a ? "对" : "错"}`;
+  document.getElementById("fb-exp").textContent = q.exp;
+}
+
+function goNext() {
+  clearTimeout(autoTimer);
+  const list = getCurrentList();
+  if (getCurrentIdx() < list.length - 1) {
+    setCurrentIdx(getCurrentIdx() + 1);
+    saveState();
+    render();
+  } else {
+    showToast("已经是这一组的最后一题啦");
+  }
+}
+
+function goPrev() {
+  clearTimeout(autoTimer);
+  if (getCurrentIdx() > 0) {
+    setCurrentIdx(getCurrentIdx() - 1);
+    saveState();
+    render();
+  }
+}
+
+function toggleStar() {
+  const list = getCurrentList();
+  if (!list.length) return;
+  const q = Q_MAP.get(list[getCurrentIdx()]);
+  const pos = state.stars.indexOf(q.id);
+  if (pos >= 0) {
+    state.stars.splice(pos, 1);
+    showToast("已取消收藏");
+  } else {
+    state.stars.push(q.id);
+    showToast("已加入收藏");
+  }
+  saveState();
+  render();
+}
+
+function removeFromWrong() {
+  const qId = state.wrongs[state.wrongIdx];
+  if (qId == null) return;
+  state.wrongs = state.wrongs.filter(id => id !== qId);
+  if (state.wrongIdx >= state.wrongs.length) state.wrongIdx = Math.max(0, state.wrongs.length - 1);
+  saveState();
+  showToast("已移出错题本");
+  render();
+}
+
+function renderBrowse() {
+  const kw = state.searchText.trim().toLowerCase();
+  const f = state.browseFilter;
+  const items = QUESTIONS.filter(q => {
+    if (f === "true" && !q.a) return false;
+    if (f === "false" && q.a) return false;
+    if (f === "wrong" && !state.wrongs.includes(q.id)) return false;
+    if (f === "star" && !state.stars.includes(q.id)) return false;
+    if (f === "flag" && !q.flag) return false;
+    if (kw) {
+      return q.q.toLowerCase().includes(kw) || q.exp.toLowerCase().includes(kw) || String(q.id) === kw;
+    }
+    return true;
+  });
+
+  document.querySelectorAll(".pill").forEach(p => {
+    p.classList.toggle("active", p.dataset.filter === f);
+  });
+  document.getElementById("browse-count").textContent = `共匹配 ${items.length} 题`;
+
+  const container = document.getElementById("browse-list");
+  if (!items.length) {
+    container.innerHTML = `<div class="empty-state">没有找到匹配的题目</div>`;
+    return;
+  }
+  container.innerHTML = items.map(q => `
+    <div class="list-item">
+      <div class="list-item-head">
+        <div class="list-q">${q.id}. ${escapeHtml(q.q)}${q.flag ? ' <span class="badge badge-warn" style="font-size:11px;padding:1px 6px">核对PPT</span>' : ''}</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+          <button class="btn-ghost" data-toggle-star="${q.id}" style="padding:2px 6px;font-size:14px;color:${state.stars.includes(q.id) ? 'var(--warn)' : 'var(--text-muted)'}" title="收藏/取消收藏">${state.stars.includes(q.id) ? '★' : '☆'}</button>
+          <span class="ans-tag ${q.a ? 't' : 'f'}">${q.a ? '✓ 对' : '✗ 错'}</span>
+        </div>
+      </div>
+      <div class="list-exp">${escapeHtml(q.exp)}</div>
+    </div>
+  `).join("");
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function openSheet() {
+  const grid = document.getElementById("sheet-grid");
+  const list = state.mode === "browse" ? QUESTIONS.map(q => q.id) : getCurrentList();
+  const curIdx = state.mode === "browse" ? -1 : getCurrentIdx();
+  document.getElementById("btn-reshuffle").style.display = state.mode === "rand" ? "inline-flex" : "none";
+
+  grid.innerHTML = list.map((qId, i) => {
+    const q = Q_MAP.get(qId);
+    const cls = ["sheet-cell"];
+    if (i === curIdx) cls.push("current");
+    if (Object.prototype.hasOwnProperty.call(state.answers, qId)) {
+      cls.push(state.answers[qId] === q.a ? "ok" : "bad");
+    }
+    if (state.stars.includes(qId)) cls.push("star");
+    return `<button class="${cls.join(" ")}" data-jump="${i}">${qId}</button>`;
+  }).join("");
+
+  document.getElementById("sheet-modal").classList.add("open");
+}
+
+function exportCsv() {
+  const rows = [["题号", "题目", "参考答案", "解析", "备注"]];
+  for (const q of QUESTIONS) {
+    rows.push([
+      q.id,
+      q.q,
+      q.a ? "对" : "错",
+      q.exp,
+      q.flag ? "建议核对PPT" : ""
+    ]);
+  }
+  const csv = "﻿" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "金融学判断题库_含答案解析.csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(a.href);
+  showToast("已导出 CSV（可直接导入 Anki 或用 Excel 打开）");
+}
+
+// Event listeners
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    clearTimeout(autoTimer);
+    state.mode = btn.dataset.mode;
+    saveState();
+    render();
+  });
+});
+
+document.getElementById("btn-true").addEventListener("click", () => handleAnswer(true));
+document.getElementById("btn-false").addEventListener("click", () => handleAnswer(false));
+document.getElementById("btn-next").addEventListener("click", goNext);
+document.getElementById("btn-prev").addEventListener("click", goPrev);
+document.getElementById("btn-reveal").addEventListener("click", revealAnswer);
+document.getElementById("btn-star").addEventListener("click", toggleStar);
+document.getElementById("btn-remove-wrong").addEventListener("click", removeFromWrong);
+document.getElementById("btn-go-seq").addEventListener("click", () => {
+  state.mode = "seq";
+  saveState();
+  render();
+});
+
+document.getElementById("chk-auto-next").addEventListener("change", e => {
+  state.autoNext = e.target.checked;
+  saveState();
+});
+
+document.getElementById("btn-theme").addEventListener("click", () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark) {
+    document.documentElement.removeAttribute("data-theme");
+    state.theme = "light";
+    document.getElementById("btn-theme").textContent = "🌙";
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    state.theme = "dark";
+    document.getElementById("btn-theme").textContent = "☀️";
+  }
+  saveState();
+});
+
+document.getElementById("btn-sheet").addEventListener("click", openSheet);
+document.getElementById("btn-close-sheet").addEventListener("click", () => {
+  document.getElementById("sheet-modal").classList.remove("open");
+});
+document.getElementById("sheet-modal").addEventListener("click", e => {
+  if (e.target.id === "sheet-modal") e.target.classList.remove("open");
+});
+document.getElementById("sheet-grid").addEventListener("click", e => {
+  const btn = e.target.closest("[data-jump]");
+  if (!btn) return;
+  const idx = Number(btn.dataset.jump);
+  if (state.mode === "browse") {
+    state.mode = "seq";
+    state.seqIdx = idx;
+  } else {
+    setCurrentIdx(idx);
+  }
+  saveState();
+  document.getElementById("sheet-modal").classList.remove("open");
+  render();
+});
+
+document.getElementById("btn-reshuffle").addEventListener("click", () => {
+  state.randOrder = shuffle(QUESTIONS.map(q => q.id));
+  state.randIdx = 0;
+  saveState();
+  document.getElementById("sheet-modal").classList.remove("open");
+  showToast("已重新洗牌！");
+  render();
+});
+
+document.getElementById("btn-export").addEventListener("click", exportCsv);
+
+document.getElementById("search-input").addEventListener("input", e => {
+  state.searchText = e.target.value;
+  renderBrowse();
+});
+
+document.querySelectorAll(".pill").forEach(p => {
+  p.addEventListener("click", () => {
+    state.browseFilter = p.dataset.filter;
+    renderBrowse();
+  });
+});
+
+document.getElementById("btn-reset-all").addEventListener("click", () => {
+  document.getElementById("reset-modal").classList.add("open");
+});
+document.getElementById("btn-close-reset").addEventListener("click", () => {
+  document.getElementById("reset-modal").classList.remove("open");
+});
+document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+  document.getElementById("reset-modal").classList.remove("open");
+});
+document.getElementById("reset-modal").addEventListener("click", e => {
+  if (e.target.id === "reset-modal") e.target.classList.remove("open");
+});
+document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+  state.answers = {};
+  state.wrongs = [];
+  state.stars = [];
+  state.seqIdx = 0;
+  state.randIdx = 0;
+  state.wrongIdx = 0;
+  saveState();
+  document.getElementById("reset-modal").classList.remove("open");
+  showToast("已清空全部进度");
+  render();
+});
+
+document.addEventListener("keydown", e => {
+  if (state.mode === "browse") return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "a" || k === "1") { e.preventDefault(); handleAnswer(true); }
+  else if (k === "b" || k === "2") { e.preventDefault(); handleAnswer(false); }
+  else if (k === "enter" || k === " " || k === "arrowright") { e.preventDefault(); goNext(); }
+  else if (k === "arrowleft") { e.preventDefault(); goPrev(); }
+  else if (k === "d") { e.preventDefault(); revealAnswer(); }
+  else if (k === "s") { e.preventDefault(); toggleStar(); }
+});
+
+function encodeSync() {
+  const payload = {
+    v: 1,
+    answers: state.answers,
+    wrongs: state.wrongs,
+    stars: state.stars,
+    seqIdx: state.seqIdx
+  };
+  const json = JSON.stringify(payload);
+  return btoa(unescape(encodeURIComponent(json)));
+}
+
+function decodeSync(code) {
+  const clean = code.trim();
+  if (!clean) throw new Error("请输入进度码");
+  const json = decodeURIComponent(escape(atob(clean)));
+  const data = JSON.parse(json);
+  if (!data || typeof data !== "object") throw new Error("格式无效");
+  return data;
+}
+
+function summarizePayload(d) {
+  const ansCnt = d.answers ? Object.keys(d.answers).length : 0;
+  const wCnt = Array.isArray(d.wrongs) ? d.wrongs.length : 0;
+  const sCnt = Array.isArray(d.stars) ? d.stars.length : 0;
+  return `已刷 ${ansCnt} 题 · 错题 ${wCnt} 题 · 收藏 ${sCnt} 题`;
+}
+
+function updateSyncMeta() {
+  const el = document.getElementById("sync-meta");
+  if (!el) return;
+  if (state.lastSyncAt) {
+    const d = new Date(state.lastSyncAt);
+    const pad = n => String(n).padStart(2, "0");
+    el.textContent = `上次备份/同步：${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  } else {
+    el.textContent = "尚未导出过备份（刷题记录已自动保存在本浏览器）";
+  }
+}
+
+async function openSyncModal() {
+  const doneCnt = Object.keys(state.answers || {}).length;
+  document.getElementById("sync-summary").textContent =
+    `当前本机记录：已刷 ${doneCnt} 题 · 错题 ${state.wrongs.length} 题 · 收藏 ${state.stars.length} 题`;
+  const detectEl = document.getElementById("sync-detect");
+  detectEl.style.display = "none";
+  document.getElementById("sync-code").value = encodeSync();
+  updateSyncMeta();
+  document.getElementById("sync-modal").classList.add("open");
+
+  // Auto-detect valid sync code in clipboard
+  if (navigator.clipboard && navigator.clipboard.readText) {
+    try {
+      const clip = (await navigator.clipboard.readText() || "").trim();
+      const myCode = encodeSync();
+      let candidate = clip;
+      const hashPos = clip.indexOf("#sync=");
+      if (hashPos >= 0) candidate = clip.slice(hashPos + 6);
+      if (candidate && candidate !== myCode) {
+        const parsed = decodeSync(candidate);
+        document.getElementById("sync-code").value = candidate;
+        detectEl.textContent = `✓ 已自动识别剪贴板进度码（${summarizePayload(parsed)}），点「合并导入」即可同步！`;
+        detectEl.style.display = "block";
+      }
+    } catch (e) {}
+  }
+}
+
+function markSynced() {
+  state.lastSyncAt = Date.now();
+  state.dirtySinceSync = false;
+  saveState();
+  updateSyncMeta();
+}
+
+function downloadSyncFile() {
+  const payload = {
+    v: 1,
+    exportedAt: new Date().toISOString(),
+    answers: state.answers,
+    wrongs: state.wrongs,
+    stars: state.stars,
+    seqIdx: state.seqIdx
+  };
+  const d = new Date();
+  const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `金融学进度备份_${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(a.href);
+  markSynced();
+  showToast("已下载进度备份文件");
+}
+
+function copySyncLink() {
+  const base = location.href.split("#")[0];
+  const link = `${base}#sync=${encodeSync()}`;
+  const done = () => { markSynced(); showToast("已复制同步链接"); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(done).catch(() => {
+      document.getElementById("sync-code").value = link;
+      document.getElementById("sync-code").select();
+      try { document.execCommand("copy"); } catch (e) {}
+      done();
+    });
+  } else {
+    document.getElementById("sync-code").value = link;
+    document.getElementById("sync-code").select();
+    try { document.execCommand("copy"); } catch (e) {}
+    done();
+  }
+}
+
+function mergePayload(data, mode) {
+  const inAnswers = (data.answers && typeof data.answers === "object") ? data.answers : {};
+  const inWrongs = Array.isArray(data.wrongs) ? data.wrongs.map(Number).filter(n => Q_MAP.has(n)) : [];
+  const inStars = Array.isArray(data.stars) ? data.stars.map(Number).filter(n => Q_MAP.has(n)) : [];
+  if (mode === "merge") {
+    state.answers = { ...state.answers, ...inAnswers };
+    state.wrongs = Array.from(new Set([...state.wrongs, ...inWrongs]));
+    state.stars = Array.from(new Set([...state.stars, ...inStars]));
+    if (typeof data.seqIdx === "number" && data.seqIdx > state.seqIdx) state.seqIdx = data.seqIdx;
+  } else {
+    state.answers = { ...inAnswers };
+    state.wrongs = Array.from(new Set(inWrongs));
+    state.stars = Array.from(new Set(inStars));
+    state.seqIdx = typeof data.seqIdx === "number" ? data.seqIdx : 0;
+  }
+  markSynced();
+}
+
+function checkAutoSyncHash() {
+  if (!location.hash || !location.hash.includes("sync=")) return;
+  const code = location.hash.split("sync=")[1];
+  if (!code) return;
+  try {
+    const data = decodeSync(code);
+    mergePayload(data, "merge");
+    try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
+    showToast(`已自动合并同步：${summarizePayload(data)}`);
+  } catch (e) {}
+}
+
+function copySyncCode() {
+  const code = encodeSync();
+  const ta = document.getElementById("sync-code");
+  ta.value = code;
+  ta.select();
+  const done = () => { markSynced(); showToast("已复制进度码，去另一台设备打开同步即可自动识别"); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(done).catch(() => {
+      try { document.execCommand("copy"); } catch (e) {}
+      done();
+    });
+  } else {
+    try { document.execCommand("copy"); } catch (e) {}
+    done();
+  }
+}
+
+function applySyncImport(mode) {
+  try {
+    let rawIn = document.getElementById("sync-code").value.trim();
+    const hp = rawIn.indexOf("#sync="); if (hp >= 0) rawIn = rawIn.slice(hp + 6);
+    const data = decodeSync(rawIn);
+    const inAnswers = (data.answers && typeof data.answers === "object") ? data.answers : {};
+    const inWrongs = Array.isArray(data.wrongs) ? data.wrongs.map(Number).filter(n => Q_MAP.has(n)) : [];
+    const inStars = Array.isArray(data.stars) ? data.stars.map(Number).filter(n => Q_MAP.has(n)) : [];
+
+    if (mode === "merge") {
+      state.answers = { ...state.answers, ...inAnswers };
+      state.wrongs = Array.from(new Set([...state.wrongs, ...inWrongs]));
+      state.stars = Array.from(new Set([...state.stars, ...inStars]));
+      if (typeof data.seqIdx === "number" && data.seqIdx > state.seqIdx) state.seqIdx = data.seqIdx;
+    } else {
+      state.answers = { ...inAnswers };
+      state.wrongs = Array.from(new Set(inWrongs));
+      state.stars = Array.from(new Set(inStars));
+      state.seqIdx = typeof data.seqIdx === "number" ? data.seqIdx : 0;
+    }
+    markSynced();
+    document.getElementById("sync-modal").classList.remove("open");
+    showToast(mode === "merge" ? "已合并导入进度与收藏" : "已覆盖导入进度与收藏");
+    render();
+  } catch (e) {
+    showToast("进度码格式不对，请检查是否复制完整");
+  }
+}
+
+document.getElementById("btn-sync").addEventListener("click", openSyncModal);
+document.getElementById("btn-close-sync").addEventListener("click", () => {
+  document.getElementById("sync-modal").classList.remove("open");
+});
+document.getElementById("sync-modal").addEventListener("click", e => {
+  if (e.target.id === "sync-modal") e.target.classList.remove("open");
+});
+document.getElementById("btn-copy-sync").addEventListener("click", copySyncCode);
+document.getElementById("btn-merge-sync").addEventListener("click", () => applySyncImport("merge"));
+document.getElementById("btn-replace-sync").addEventListener("click", () => applySyncImport("replace"));
+
+document.getElementById("browse-list").addEventListener("click", e => {
+  const btn = e.target.closest("[data-toggle-star]");
+  if (!btn) return;
+  const qid = Number(btn.dataset.toggleStar);
+  const pos = state.stars.indexOf(qid);
+  if (pos >= 0) {
+    state.stars.splice(pos, 1);
+    showToast("已取消收藏");
+  } else {
+    state.stars.push(qid);
+    showToast("已加入收藏");
+  }
+  saveState();
+  updateStats();
+  renderBrowse();
+});
+
+document.getElementById("btn-download-sync").addEventListener("click", downloadSyncFile);
+document.getElementById("btn-copy-link").addEventListener("click", copySyncLink);
+document.getElementById("input-sync-file").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const txt = String(reader.result || "").trim();
+      const data = txt.startsWith("{") ? JSON.parse(txt) : decodeSync(txt);
+      mergePayload(data, "merge");
+      document.getElementById("sync-modal").classList.remove("open");
+      showToast(`已从备份文件合并：${summarizePayload(data)}`);
+      render();
+    } catch (err) {
+      showToast("备份文件无法识别，请确认选择正确");
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file, "utf-8");
+});
+
+document.getElementById("stat-star-card").addEventListener("click", () => {
+  clearTimeout(autoTimer);
+  state.mode = "star";
+  state.starIdx = 0;
+  saveState();
+  render();
+});
+
+const CLOUD_KEY = "finance_quiz_gist_cfg_v1";
+const GIST_FILE = "finance_quiz_progress.json";
+let cloudTimer = null;
+
+function loadCloudCfg() {
+  try {
+    const raw = localStorage.getItem(CLOUD_KEY);
+    return raw ? JSON.parse(raw) : { id: "", token: "" };
+  } catch (e) { return { id: "", token: "" }; }
+}
+
+function saveCloudCfg(cfg) {
+  try { localStorage.setItem(CLOUD_KEY, JSON.stringify(cfg)); } catch (e) {}
+}
+
+function setCloudStatus(text, color) {
+  const el = document.getElementById("cloud-status");
+  if (el) {
+    el.textContent = text;
+    el.style.color = color || "var(--text-muted)";
+  }
+  const btn = document.getElementById("btn-sync");
+  if (btn) {
+    const cfg = loadCloudCfg();
+    btn.textContent = (cfg.id && cfg.token) ? "☁ 同步" : "同步";
+  }
+}
+
+function buildSyncPayload() {
+  return {
+    v: 1,
+    updatedAt: Date.now(),
+    answers: state.answers,
+    wrongs: state.wrongs,
+    stars: state.stars,
+    seqIdx: state.seqIdx
+  };
+}
+
+async function cloudPull(silent) {
+  const cfg = loadCloudCfg();
+  if (!cfg.id || !cfg.token) return false;
+  setCloudStatus("拉取中...", "var(--primary)");
+  try {
+    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.id)}?_t=${Date.now()}`, {
+      headers: {
+        "Authorization": `token ${cfg.token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const f = data.files && data.files[GIST_FILE];
+    if (f && f.content) {
+      const remote = JSON.parse(f.content);
+      const inAnswers = (remote.answers && typeof remote.answers === "object") ? remote.answers : {};
+      const inWrongs = Array.isArray(remote.wrongs) ? remote.wrongs.map(Number).filter(n => Q_MAP.has(n)) : [];
+      const inStars = Array.isArray(remote.stars) ? remote.stars.map(Number).filter(n => Q_MAP.has(n)) : [];
+      state.answers = { ...state.answers, ...inAnswers };
+      state.wrongs = Array.from(new Set([...state.wrongs, ...inWrongs]));
+      state.stars = Array.from(new Set([...state.stars, ...inStars]));
+      if (typeof remote.seqIdx === "number" && remote.seqIdx > state.seqIdx) state.seqIdx = remote.seqIdx;
+      state.lastSyncAt = Date.now();
+      saveState();
+      updateSyncMeta();
+      render();
+    }
+    setCloudStatus("已连接 · 已同步", "var(--ok)");
+    if (!silent) showToast("已从云端拉取最新进度与收藏");
+    return true;
+  } catch (e) {
+    setCloudStatus("同步失败", "var(--bad)");
+    if (!silent) showToast("云端拉取失败，请检查 Gist ID / Token");
+    return false;
+  }
+}
+
+async function cloudPush(silent) {
+  const cfg = loadCloudCfg();
+  if (!cfg.id || !cfg.token) return false;
+  setCloudStatus("上传中...", "var(--primary)");
+  try {
+    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.id)}`, {
+      method: "PATCH",
+      headers: {
+        "Authorization": `token ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        files: {
+          [GIST_FILE]: { content: JSON.stringify(buildSyncPayload(), null, 2) }
+        }
+      })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    state.lastSyncAt = Date.now();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateSyncMeta();
+    setCloudStatus("已自动保存 ✓", "var(--ok)");
+    if (!silent) showToast("已上传到云端 Gist");
+    return true;
+  } catch (e) {
+    setCloudStatus("上传失败", "var(--bad)");
+    if (!silent) showToast("云端上传失败，请检查 Token 是否有 gist 权限");
+    return false;
+  }
+}
+
+function scheduleCloudPush() {
+  const cfg = loadCloudCfg();
+  if (!cfg.id || !cfg.token) return;
+  clearTimeout(cloudTimer);
+  setCloudStatus("待同步...", "var(--warn)");
+  cloudTimer = setTimeout(() => cloudPush(true), 1200);
+}
+
+// Wrap saveState so any answer/star/wrong change triggers debounced cloud sync
+const _origSaveState = saveState;
+saveState = function() {
+  _origSaveState();
+  scheduleCloudPush();
+};
+
+// Populate cloud inputs when opening sync modal
+const _origOpenSync = openSyncModal;
+openSyncModal = async function() {
+  const cfg = loadCloudCfg();
+  document.getElementById("gist-id").value = cfg.id || "";
+  document.getElementById("gist-token").value = cfg.token || "";
+  setCloudStatus((cfg.id && cfg.token) ? "已连接" : "未配置", (cfg.id && cfg.token) ? "var(--ok)" : "var(--text-muted)");
+  await _origOpenSync();
+};
+
+document.getElementById("btn-cloud-save").addEventListener("click", async () => {
+  const id = document.getElementById("gist-id").value.trim().split("/").pop();
+  const token = document.getElementById("gist-token").value.trim();
+  if (!id || !token) {
+    showToast("请先填好 Gist ID 和 Token");
+    return;
+  }
+  saveCloudCfg({ id, token });
+  document.getElementById("gist-id").value = id;
+  await cloudPull(true);
+  await cloudPush(false);
+});
+
+document.getElementById("btn-cloud-pull").addEventListener("click", () => cloudPull(false));
+document.getElementById("btn-cloud-clear").addEventListener("click", () => {
+  saveCloudCfg({ id: "", token: "" });
+  document.getElementById("gist-id").value = "";
+  document.getElementById("gist-token").value = "";
+  setCloudStatus("已解绑", "var(--text-muted)");
+  showToast("已解绑云同步（本地进度不受影响）");
+});
+
+loadState();
+checkAutoSyncHash();
+render();
+// Auto-pull on launch if cloud sync configured
+const _initCfg = loadCloudCfg();
+if (_initCfg.id && _initCfg.token) {
+  setCloudStatus("连接中...", "var(--primary)");
+  cloudPull(true);
+}
+</script>
+</body>
+</html>
